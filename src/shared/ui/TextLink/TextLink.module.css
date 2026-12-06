@@ -1,0 +1,23 @@
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.link:hover {
+  opacity: 0.75;
+}
+
+.small {
+  font-size: 10px;
+}
+
+.medium {
+  font-size: 12px;
+  font-weight: 500;
+}

@@ -1,0 +1,44 @@
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: 0 24px;
+}
+
+.topRight {
+  position: absolute;
+  top: 24px;
+  right: 40px;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: max(96px, 20vh) 0 48px;
+}
+
+.content {
+  width: 100%;
+  max-width: var(--auth-content-width);
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: var(--auth-content-width);
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+  font-size: 10px;
+}
+
+.footer a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,21 @@
+.page {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+}
+
+.topRight {
+  position: fixed;
+  top: 24px;
+  right: 40px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  font-size: 11px;
+}
+
+.title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}

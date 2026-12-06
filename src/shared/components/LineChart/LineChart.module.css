@@ -1,0 +1,134 @@
+.root {
+  --line-draw: 900ms;
+
+  position: relative;
+  width: 100%;
+}
+
+.root svg {
+  display: block;
+  overflow: visible;
+}
+
+.grid {
+  stroke: var(--color-chart-grid);
+  stroke-width: 1;
+}
+
+.tick {
+  fill: var(--color-text-muted);
+  font-size: 10px;
+  dominant-baseline: middle;
+}
+
+.marker {
+  stroke: var(--color-text-placeholder);
+  stroke-width: 1;
+}
+
+.hoverLine {
+  stroke: var(--color-border);
+  stroke-dasharray: 3 3;
+}
+
+.line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  /* pathLength=1 on the element: draw the line from left to right */
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw var(--line-draw) cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.point {
+  stroke: var(--color-bg);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: r 0.1s;
+  /* delay is set inline: each point pops in as the line reaches it */
+  animation: pop 300ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+.annotation {
+  fill: var(--color-text);
+  font-size: 11px;
+  font-weight: 600;
+  animation: fade 300ms ease-out var(--line-draw) backwards;
+}
+
+.grid,
+.tick {
+  animation: fade 400ms ease-out backwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line,
+  .point,
+  .annotation,
+  .grid,
+  .tick {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 1;
+  min-width: 140px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 8%);
+  font-size: 11px;
+  pointer-events: none;
+}
+
+.tooltipTitle {
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+
+.tooltipRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 0;
+  color: var(--color-text-muted);
+}
+
+.tooltipRow strong {
+  margin-left: auto;
+  padding-left: 12px;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.tooltipDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
