@@ -1,0 +1,39 @@
+.kpi {
+  height: 100%;
+}
+
+.value {
+  margin: -2px 0 0;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.large {
+  margin-top: 10px;
+  font-size: 40px;
+  font-weight: 700;
+}
+
+.delta {
+  margin-top: 10px;
+}
+
+.note {
+  margin: 10px 0 0;
+  color: var(--color-text-muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.note + .note {
+  margin-top: 6px;
+}
+
+.footer {
+  margin-top: auto;
+  padding-top: 16px;
+}

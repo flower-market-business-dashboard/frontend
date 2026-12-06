@@ -1,0 +1,53 @@
+:root {
+  --color-bg: #ffffff;
+  --color-bg-hover: #f6f6f7;
+  --color-text: #111111;
+  --color-text-muted: #6b6f76;
+  --color-text-placeholder: #b4b7bd;
+  --color-text-disabled: #a9adb3;
+  --color-border: #c9ccd1;
+  --color-border-subtle: #ececee;
+  --color-border-strong: #1f1f1f;
+  --color-focus: #3b82f6;
+  --color-error: #e5484d;
+  --color-error-bg: #fdf0f0;
+  --color-success: #3aa76d;
+  --color-success-bg: #f1f8ee;
+  --color-pin-filled: #555555;
+
+  --color-surface-muted: #f3f3f4;
+  --color-sidebar-bg: #fbfbfb;
+  --color-positive: #2f8a4f;
+  --color-negative: #d93f3f;
+
+  --color-chart-1: #3b6fde;
+  --color-chart-2: #e8743b;
+  --color-chart-3: #43b38c;
+  --color-chart-4: #eaa53a;
+  --color-chart-muted: #9a9da3;
+  --color-chart-grid: #ececee;
+
+  --radius: 6px;
+  --radius-card: 10px;
+  --auth-content-width: 360px;
+
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+a {
+  color: inherit;
+}

@@ -1,0 +1,16 @@
+.spinner {
+  display: inline-block;
+  animation: spin 0.9s steps(8) infinite;
+}
+
+.fullScreen {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

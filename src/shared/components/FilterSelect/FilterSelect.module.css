@@ -1,0 +1,43 @@
+.filter {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 34px;
+  padding: 0 10px 0 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  font-size: 12px;
+  white-space: nowrap;
+  transition: background-color 0.15s;
+}
+
+.filter:hover {
+  background: var(--color-bg-hover);
+}
+
+.filter:focus-within {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.label {
+  color: var(--color-text-muted);
+}
+
+.value {
+  font-weight: 500;
+}
+
+.chevron {
+  margin-left: 4px;
+}
+
+.native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}

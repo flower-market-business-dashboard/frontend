@@ -1,0 +1,77 @@
+.chart {
+  --bar-grow: 700ms;
+  --bar-stagger: 70ms;
+
+  display: grid;
+  grid-template-columns: minmax(120px, auto) 1fr;
+  row-gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 11px;
+}
+
+.row {
+  display: contents;
+}
+
+.label {
+  align-self: center;
+  padding-right: 16px;
+  white-space: nowrap;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  /* reserve space for the total label */
+  padding-right: 56px;
+  border-left: 1px solid var(--color-border);
+}
+
+.bar {
+  display: flex;
+  gap: 2px;
+  height: 16px;
+  min-width: 4px;
+  transform-origin: left center;
+  animation: grow var(--bar-grow) cubic-bezier(0.22, 1, 0.36, 1)
+    calc(var(--row-index, 0) * var(--bar-stagger)) backwards;
+}
+
+.segment {
+  flex-basis: 0;
+  min-width: 3px;
+  height: 100%;
+  border-radius: 1px;
+}
+
+.total {
+  animation: fade 300ms ease-out
+    calc(var(--bar-grow) * 0.6 + var(--row-index, 0) * var(--bar-stagger)) backwards;
+  margin-right: -56px;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar,
+  .total {
+    animation: none;
+  }
+}

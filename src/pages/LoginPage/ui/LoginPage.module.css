@@ -1,0 +1,20 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.formBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.signup {
+  margin: 0;
+  font-size: 11px;
+}
+
+.signup a {
+  margin-left: 6px;
+}
