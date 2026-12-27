@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/shared/lib";
-import styles from "./AuthHeading.module.css";
+import { cAuthHeading as styles } from "@/shared/styles";
 
 export const AuthTitle = ({ children, centered }: { children: ReactNode; centered?: boolean }) => (
   <h1 className={cn(styles.title, centered && styles.titleCentered)}>{children}</h1>

@@ -1,9 +1,9 @@
 import { useLocation, useNavigate, useSearchParams } from "react-router";
 import { RequestResetForm, SetNewPasswordForm } from "@/features/auth/reset-password";
 import { EXTERNAL_LINKS, ROUTES } from "@/shared/config";
+import { cResetPasswordPage as styles } from "@/shared/styles";
 import { AuthDescription, AuthTitle, ExternalLink } from "@/shared/ui";
 import { AuthLayout } from "@/widgets/AuthLayout";
-import styles from "./ResetPasswordPage.module.css";
 
 /**
  * /reset-password            -> step 1: request a reset link (email prefilled from Login)

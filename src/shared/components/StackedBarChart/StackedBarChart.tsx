@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import styles from "./StackedBarChart.module.css";
+import { cStackedBarChart as styles } from "@/shared/styles";
 
 export interface StackSegment<K extends string> {
   id: K;

@@ -3,9 +3,9 @@ import { EmployeeOption, useEmployees } from "@/entities/employee";
 import { sessionModel } from "@/entities/session";
 import { LogoutButton } from "@/features/auth/logout";
 import { buildPinCodePath } from "@/shared/config";
+import { cSelectRolePage as styles } from "@/shared/styles";
 import { AuthTitle, BrandTitle, Spinner } from "@/shared/ui";
 import { AuthLayout } from "@/widgets/AuthLayout";
-import styles from "./SelectRolePage.module.css";
 
 export const SelectRolePage = () => {
   const employees = useEmployees();

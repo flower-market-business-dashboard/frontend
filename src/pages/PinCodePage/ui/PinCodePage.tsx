@@ -4,9 +4,9 @@ import { EmployeeHeader, useEmployee } from "@/entities/employee";
 import { sessionModel } from "@/entities/session";
 import { PinVerification } from "@/features/auth/verify-pin";
 import { ROUTES } from "@/shared/config";
+import { cPinCodePage as styles } from "@/shared/styles";
 import { ArrowLeftIcon, FullScreenLoader, Spinner, TextLink } from "@/shared/ui";
 import { AuthLayout } from "@/widgets/AuthLayout";
-import styles from "./PinCodePage.module.css";
 
 /** Short pause with the loader (design screen 5) while the workspace "loads". */
 const ENTER_DELAY_MS = 700;

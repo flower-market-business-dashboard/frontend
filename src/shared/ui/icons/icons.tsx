@@ -132,3 +132,61 @@ export const ArrowRightIcon = (p: IconProps) => (
     <path d="M4 12h16M14 6l6 6-6 6" />
   </svg>
 );
+
+/** Bold diagonal arrow: card drill-down. */
+export const ArrowUpRightIcon = (p: IconProps) => (
+  <svg {...base({ strokeWidth: 3.6, strokeLinecap: "butt", strokeLinejoin: "miter", ...p })}>
+    <path d="M5 19 18 6M7 5.5h11.5V17" />
+  </svg>
+);
+
+/* Sidebar */
+
+export const ChartLineIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M2 3v18h20M4 17l5-6 4 3.5L20.5 6M15.5 6h5v5" />
+  </svg>
+);
+
+export const SalesIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M1.5 13.5h4v8h-4zM5.5 14.5c2-1.6 4.6-1.6 6.4 0h2.6a1.7 1.7 0 0 1 0 3.4H10M16 16.6l4.6-1.9c1.8-.7 2.6 1.4 1 2.3L15 20.6c-.6.3-1.2.4-1.9.4H5.5" />
+    <circle cx="16" cy="5" r="2.8" />
+    <circle cx="19.8" cy="8.6" r="2.8" />
+  </svg>
+);
+
+export const TulipIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M12 17c-5 0-8-3.6-8-8V4.5c2.2 0 3.8 1 5 2.5M12 17c5 0 8-3.6 8-8V4.5c-2.2 0-3.8 1-5 2.5" />
+    <path d="M12 17c-2.6-2-3.8-4.6-3.8-7.4S9.6 4 12 2c2.4 2 3.8 4.8 3.8 7.6S14.6 15 12 17ZM12 17v5M7.5 20c1.8 0 3.4.7 4.5 2 1.1-1.3 2.7-2 4.5-2" />
+  </svg>
+);
+
+export const CoinsIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <ellipse cx="9" cy="6.5" rx="7.5" ry="3.5" />
+    <path d="M1.5 6.5v4c0 1.7 2.6 3.2 6 3.5M16.5 6.5v2.3M7.5 13.5v4c0 1.9 3.4 3.5 7.5 3.5s7.5-1.6 7.5-3.5v-5" />
+    <ellipse cx="15" cy="12.5" rx="7.5" ry="3.5" />
+  </svg>
+);
+
+export const TeamIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <circle cx="12" cy="12.5" r="3.5" />
+    <path d="M6.5 21c.6-2.9 2.7-5 5.5-5s4.9 2.1 5.5 5M8 8.5A3 3 0 1 0 4.3 9.7C2.7 10.4 1.5 11.8 1 13.5M16 8.5a3 3 0 1 1 3.7 1.2c1.6.7 2.8 2.1 3.3 3.8" />
+  </svg>
+);
+
+export const LayersIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="m12 2 10 5.5L12 13 2 7.5 12 2ZM2 12l10 5.5L22 12M2 16.5 12 22l10-5.5" />
+  </svg>
+);
+
+export const SettingsIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <circle cx="12" cy="12" r="3.5" />
+    <path d="M9.7 2.5h4.6l.9 2.8 1.9 1.1 2.9-.6 2.3 4-2 2.2 2 2.2-2.3 4-2.9-.6-1.9 1.1-.9 2.8H9.7l-.9-2.8-1.9-1.1-2.9.6-2.3-4 2-2.2-2-2.2 2.3-4 2.9.6 1.9-1.1.9-2.8Z" />
+  </svg>
+);

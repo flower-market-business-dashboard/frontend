@@ -1,0 +1,114 @@
+.root {
+  --line-draw: 900ms;
+
+  position: relative;
+  width: 100%;
+}
+
+.root svg {
+  display: block;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+.grid {
+  stroke: var(--color-chart-grid);
+}
+
+.axis {
+  stroke: var(--color-chart-axis);
+}
+
+.tick {
+  fill: var(--color-text-muted);
+  font: var(--text-caption);
+  dominant-baseline: middle;
+}
+
+.hatch {
+  stroke: var(--color-chart-compare);
+  stroke-width: 1.4;
+}
+
+.activeLine {
+  stroke: var(--color-border);
+  stroke-dasharray: 3 3;
+}
+
+.line {
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  /* pathLength=1 on the element: draw the line from left to right */
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw var(--line-draw) cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.band {
+  animation: fade 400ms ease-out calc(var(--line-draw) * 0.7) backwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line,
+  .band {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 1;
+  padding: 12px 14px 6px;
+  border-radius: 4px;
+  background: var(--color-emphasis);
+  color: var(--color-text-inverse);
+  font: var(--text-body);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.tooltipRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tooltipMark,
+.tooltipHatch {
+  width: 4px;
+  height: 14px;
+  border-radius: 1px;
+}
+
+.tooltipHatch {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--color-text-inverse) 0 2px,
+    var(--color-text-muted) 2px 3px
+  );
+}
+
+.tooltipLabel {
+  margin: 6px 0 0;
+  padding-top: 4px;
+  border-top: 1px solid var(--color-text-muted);
+  color: var(--color-text-on-emphasis);
+  font: var(--text-caption);
+}

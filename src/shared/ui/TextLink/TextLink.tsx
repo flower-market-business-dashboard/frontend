@@ -1,7 +1,7 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from "react";
 import { Link, type LinkProps } from "react-router";
 import { cn } from "@/shared/lib";
-import styles from "./TextLink.module.css";
+import { cTextLink as styles } from "@/shared/styles";
 
 type Size = "small" | "medium" | "inherit";
 

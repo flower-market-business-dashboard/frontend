@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { authApi } from "@/shared/api";
+import { cAuthForm as styles } from "@/shared/styles";
 import { Button, GoogleIcon } from "@/shared/ui";
-import styles from "./AuthForm.module.css";
 
 /**
  * Sign in / sign up with Google. Full-page redirect handled by the backend:

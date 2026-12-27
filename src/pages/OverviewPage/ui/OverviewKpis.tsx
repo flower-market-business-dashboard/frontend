@@ -1,75 +1,63 @@
-import { Delta, KpiCard, StatList } from "@/shared/components";
-import { formatMoney, formatNumber, formatPercent } from "@/shared/lib";
+import { Delta, KpiCard } from "@/shared/components";
+import { formatNumber, formatPercent } from "@/shared/lib";
 import type { OverviewData } from "@/shared/mocks";
-import styles from "./OverviewPage.module.css";
+import { cOverviewPage as styles } from "@/shared/styles";
+import { GrossProfitHero } from "./GrossProfitHero";
 
 export const OverviewKpis = ({ data }: { data: OverviewData }) => {
   const { grossProfit, writeOffs, stockAtRisk, revenueAtRisk, overdue, compareLabel } = data;
 
   return (
     <div className={styles.kpis}>
-      <KpiCard
-        className={styles.hero}
-        size="lg"
-        title="Gross profit"
-        subtitle="After write-offs"
-        to="/finance/pnl"
-        value={formatMoney(grossProfit.value)}
-        delta={
-          <Delta value={grossProfit.deltaPct}>
-            vs {compareLabel} ({formatMoney(grossProfit.previous)})
-          </Delta>
-        }
-        footer={
-          <StatList
-            items={[
-              { label: "Revenue", value: formatMoney(grossProfit.revenue) },
-              { label: "Margin", value: formatPercent(grossProfit.marginPct) },
-              {
-                label: "Before write-offs",
-                value: formatPercent(grossProfit.marginBeforeWriteOffsPct),
-              },
-            ]}
-          />
-        }
-      />
+      <div className={styles.hero}>
+        <GrossProfitHero
+          data={grossProfit}
+          currentLabel={data.grossProfitByWeek.current.label}
+          compareLabel={compareLabel}
+        />
+      </div>
 
       <KpiCard
         title="Write-offs"
         to="/inventory/write-offs"
-        value={formatMoney(writeOffs.value)}
+        value={writeOffs.value}
+        suffix={<Delta variant="arrow" value={writeOffs.deltaPct} positiveIsGood={false} />}
         delta={
           <Delta value={writeOffs.deltaPct} positiveIsGood={false}>
             vs {compareLabel}
           </Delta>
         }
-        notes={[
-          `${formatPercent(writeOffs.shareOfPurchasedPct)} of purchased stems · top reason: ${writeOffs.topReason} ${formatPercent(writeOffs.topReasonSharePct)}`,
-        ]}
+        note={
+          <>
+            <strong>{formatPercent(writeOffs.shareOfPurchasedPct)}</strong> of purchased stems
+          </>
+        }
       />
 
       <KpiCard
         title="Stock at risk"
         to="/inventory/batches"
-        value={formatMoney(stockAtRisk.value)}
-        notes={[
-          `= ${formatNumber(stockAtRisk.stems)} stems with ≤ ${stockAtRisk.maxDaysToSellBy} day to sell-by`,
-          `Next: ${formatNumber(stockAtRisk.next.stems)} stems with ${stockAtRisk.next.daysFrom}–${stockAtRisk.next.daysTo} days left`,
-        ]}
-      />
-
-      <KpiCard
-        title="Revenue at risk"
-        to="/sales/clients"
-        value={`${formatMoney(revenueAtRisk.perMonth)}/mo`}
-        notes={[`${revenueAtRisk.clients} fading clients`]}
+        value={stockAtRisk.value}
+        note={
+          <>
+            = <strong>{formatNumber(stockAtRisk.stems)} stems</strong> with ≤{" "}
+            {stockAtRisk.maxDaysToSellBy} day to sell-by
+          </>
+        }
       />
 
       <KpiCard
         title="Overdue"
         to="/finance/cash-debts"
-        value={formatMoney(overdue.value)}
-        notes={[`${overdue.clients} clients · longest ${overdue.longestDays} days`]}
+        value={overdue.value}
+        suffix={`= ${overdue.clients} clients`}
+      />
+
+      <KpiCard
+        title="Revenue at risk"
+        to="/sales/clients"
+        value={revenueAtRisk.perMonth}
+        suffix="/ month"
       />
     </div>
   );

@@ -2,19 +2,19 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  height: 34px;
-  padding: 0 10px 0 12px;
-  border: 1px solid var(--color-border-strong);
+  gap: 5px;
+  height: 37px;
+  padding: 0 12px 0 14px;
+  border: 1px solid var(--color-border-control);
   border-radius: var(--radius);
-  background: var(--color-bg);
-  font-size: 12px;
+  background: rgb(255 255 255 / 45%);
+  font: var(--text-button);
   white-space: nowrap;
   transition: background-color 0.15s;
 }
 
 .filter:hover {
-  background: var(--color-bg-hover);
+  background: var(--color-bg);
 }
 
 .filter:focus-within {
@@ -24,14 +24,11 @@
 
 .label {
   color: var(--color-text-muted);
-}
-
-.value {
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .chevron {
-  margin-left: 4px;
+  margin-left: 3px;
 }
 
 .native {

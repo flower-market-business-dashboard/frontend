@@ -1,0 +1,11 @@
+.delta {
+  font: var(--text-button);
+}
+
+.good {
+  color: var(--color-positive);
+}
+
+.bad {
+  color: var(--color-negative);
+}

@@ -1,7 +1,7 @@
 import { useId } from "react";
 import { cn } from "@/shared/lib";
+import { cFilterSelect as styles } from "@/shared/styles";
 import { ChevronDownIcon } from "@/shared/ui";
-import styles from "./FilterSelect.module.css";
 
 export interface FilterSelectOption {
   value: string;
@@ -17,7 +17,7 @@ interface FilterSelectProps {
   className?: string;
 }
 
-/** Pill-shaped filter. A transparent native <select> keeps it accessible. */
+/** Filter button. A transparent native <select> keeps it accessible. */
 export const FilterSelect = ({ label, value, options, onChange, className }: FilterSelectProps) => {
   const id = useId();
   const selected = options.find((o) => o.value === value) ?? options[0];
@@ -29,8 +29,8 @@ export const FilterSelect = ({ label, value, options, onChange, className }: Fil
           {label}:
         </label>
       )}
-      <span className={styles.value}>{selected?.label}</span>
-      <ChevronDownIcon size={14} className={styles.chevron} />
+      <span>{selected?.label}</span>
+      <ChevronDownIcon size={14} strokeWidth={2.2} className={styles.chevron} />
       <select
         id={id}
         className={styles.native}

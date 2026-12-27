@@ -1,8 +1,8 @@
 import { Card, DataTable, type DataTableColumn } from "@/shared/components";
 import { formatDays, formatMoney } from "@/shared/lib";
 import type { FadingClient } from "@/shared/mocks";
+import { cOverviewPage as styles } from "@/shared/styles";
 import { ArrowRightIcon, TextLink } from "@/shared/ui";
-import styles from "./OverviewPage.module.css";
 
 const TOP = 5;
 
@@ -37,7 +37,7 @@ export const FadingClients = ({ clients }: { clients: FadingClient[] }) => {
       meta={`Top ${top.length} of ${clients.length}`}
       action={
         <TextLink to="/sales/clients" className={styles.viewAll}>
-          View all <ArrowRightIcon size={11} />
+          View all <ArrowRightIcon size={13} />
         </TextLink>
       }
     >

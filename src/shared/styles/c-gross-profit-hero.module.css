@@ -1,0 +1,91 @@
+.hero {
+  background:
+    radial-gradient(60% 60% at 0% 18%, var(--color-hero-glow), transparent),
+    radial-gradient(50% 50% at 100% 100%, var(--color-hero-glow), transparent),
+    linear-gradient(20deg, transparent 20%, rgb(203 226 187 / 35%) 50%, transparent 85%),
+    var(--color-hero-bg);
+  background-origin: border-box;
+}
+
+.value {
+  margin-top: 28px;
+}
+
+.details {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+  padding: 0 28px 0 32px;
+}
+
+.stats {
+  position: relative;
+  padding-top: 14px;
+}
+
+.stats::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 119px;
+  border-top: 1px solid var(--color-hero-bar-compare);
+}
+
+.bars {
+  --bar-height: 114px;
+
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 45px;
+}
+
+.barLabel {
+  margin-bottom: 4px;
+  color: var(--color-text-muted);
+  font: var(--text-caption);
+  white-space: nowrap;
+}
+
+/* Keep "Feb 2025" clear of the neighbouring label */
+.column:first-child .barLabel {
+  align-self: flex-end;
+  margin-right: 8px;
+}
+
+.barCompare,
+.barCurrent {
+  display: block;
+  width: 100%;
+  height: calc(var(--bar-height) * var(--share));
+  min-height: 2px;
+  border-radius: 4px;
+}
+
+.barCompare {
+  background: var(--color-hero-bar-compare);
+}
+
+.barCurrent {
+  position: relative;
+  background: var(--color-hero-bar);
+}
+
+.barDelta {
+  position: absolute;
+  top: 32px;
+  left: 50%;
+  padding: 2px 4px;
+  border-radius: 6px;
+  background: var(--color-hero-label);
+  font: var(--text-button);
+  transform: translateX(-50%);
+}

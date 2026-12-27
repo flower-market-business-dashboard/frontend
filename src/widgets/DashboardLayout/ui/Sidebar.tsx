@@ -1,11 +1,11 @@
 import { useEmployee } from "@/entities/employee";
 import { useActiveEmployeeId } from "@/entities/session";
 import { LogoutButton } from "@/features/auth/logout";
-import { ROUTES } from "@/shared/config";
+import { APP_NAME, ROUTES } from "@/shared/config";
+import { cSidebar as styles } from "@/shared/styles";
 import { TextLink } from "@/shared/ui";
 import { NAVIGATION } from "../model/navigation";
 import { NavGroup } from "./NavGroup";
-import styles from "./Sidebar.module.css";
 
 const CurrentEmployee = ({ id }: { id: string }) => {
   const employee = useEmployee(id);
@@ -23,11 +23,11 @@ export const Sidebar = () => {
 
   return (
     <aside className={styles.sidebar}>
-      <p className={styles.brand}>Stem Line</p>
+      <p className={styles.brand}>{APP_NAME}</p>
 
       <nav className={styles.nav} aria-label="Main">
         {NAVIGATION.map((section) => (
-          <div key={section.title} className={styles.section}>
+          <div key={section.title}>
             <p className={styles.sectionTitle}>{section.title}</p>
             <ul className={styles.list}>
               {section.items.map((item) => (

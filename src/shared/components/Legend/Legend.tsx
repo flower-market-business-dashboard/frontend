@@ -1,5 +1,5 @@
 import { cn } from "@/shared/lib";
-import styles from "./Legend.module.css";
+import { cLegend as styles } from "@/shared/styles";
 
 export interface LegendItem {
   label: string;

@@ -1,0 +1,96 @@
+/*
+ * Design tokens: "Dashboard palette v2" (light) + typography board.
+ * The palette role is noted next to a token when the names differ.
+ */
+:root {
+  /* Surfaces */
+  --color-canvas: #eaefe9; /* bg/canvas */
+  --color-bg: #ffffff; /* bg/surface */
+  --color-bg-hover: #f3f6f1; /* bg/surface-subtle */
+  --color-surface-muted: #f3f6f1;
+  --color-emphasis: #0d100e; /* bg/emphasis: chart tooltip */
+  --color-highlight: #ebff8a; /* accent/highlight */
+
+  /* Text */
+  --color-text: #0a0d0b;
+  --color-text-muted: #5f675c; /* text/secondary */
+  --color-text-inverse: #ffffff;
+  --color-text-on-emphasis: #a3ac9f;
+  --color-text-placeholder: #b4b7bd;
+  --color-text-disabled: #a9adb3;
+
+  /* Lines */
+  --color-border: #c5ccc2;
+  --color-border-subtle: #e4e9e2;
+  --color-border-strong: #1f1f1f;
+  --color-border-control: #a3ac9f;
+  --color-focus: #3b82f6;
+
+  /* Statuses */
+  --color-error: #b3302c;
+  --color-error-bg: #fce8e7;
+  --color-success: #23774a;
+  --color-success-bg: #e7f3e1;
+  --color-success-dot: #3d9459;
+  --color-positive: #3d9459;
+  --color-negative: #b3302c;
+  --color-pin-filled: #555555;
+
+  /* Charts */
+  --color-chart-current: #6a8fd6;
+  --color-chart-compare: #b4baaf;
+  --color-chart-grid: #e4e9e2;
+  --color-chart-axis: #b4baaf;
+  --color-reason-wilting: #e9a23b;
+  --color-reason-supplier: #b7e2f4;
+  --color-reason-damage: #c47aa4;
+  --color-reason-missort: #ebc6c4;
+
+  /* Hero KPI */
+  --color-hero-bg: #f4f9f1;
+  --color-hero-glow: #cbe2bb;
+  --color-hero-bar: #b5d69f;
+  --color-hero-bar-compare: #b4baaf;
+  --color-hero-label: #d4e6c8;
+
+  /* Typography (size / line height, weight) */
+  --font-family: "Road UI", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --text-h1: 400 38px/1.1 var(--font-family);
+  --text-h4: 500 20px/1.3 var(--font-family);
+  --text-h5: 400 20px/1.3 var(--font-family);
+  --text-overline: 500 11px/1.4 var(--font-family);
+  --text-button: 500 13px/1.5 var(--font-family);
+  --text-bold: 500 14px/1.5 var(--font-family);
+  --text-body: 400 14px/1.5 var(--font-family);
+  --text-caption: 400 11px/1.6 var(--font-family);
+  --text-number-xl: 300 72px/1 var(--font-family);
+  --text-number-lg: 300 52px/1 var(--font-family);
+  --text-number-md: 300 40px/1 var(--font-family);
+  --text-number-sm: 300 28px/1 var(--font-family);
+  --tracking-tight: -0.05em; /* H1 and numbers */
+  --tracking-overline: 0.06em;
+
+  --radius: 6px;
+  --radius-card: 8px;
+  --auth-content-width: 360px;
+
+  font-family: var(--font-family);
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+a {
+  color: inherit;
+}

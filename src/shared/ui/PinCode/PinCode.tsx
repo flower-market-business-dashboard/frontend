@@ -1,7 +1,7 @@
 import { useEffect, type ReactNode } from "react";
 import { cn } from "@/shared/lib";
+import { cPinCode as styles } from "@/shared/styles";
 import { BackspaceIcon } from "../icons";
-import styles from "./PinCode.module.css";
 
 interface PinDotsProps {
   length: number;

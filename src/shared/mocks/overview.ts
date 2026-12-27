@@ -79,7 +79,6 @@ export interface OverviewData {
     labels: string[];
     current: WeeklySeries;
     previous: WeeklySeries;
-    marker: { index: number; label: string };
   };
   writeOffsBySupplier: {
     period: string;
@@ -180,7 +179,6 @@ export const overviewMock: OverviewData = {
     labels: ["Feb 1–8", "Feb 9–15", "Feb 16–22", "Feb 23–28"],
     current: { label: "Feb 2026", values: [175_000, 498_000, 95_000, 252_000] },
     previous: { label: "Feb 2025", values: [170_000, 455_000, 125_000, 198_000] },
-    marker: { index: 1, label: "Feb 14" },
   },
   writeOffsBySupplier: {
     period: "Feb 2026",

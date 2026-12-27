@@ -2,8 +2,8 @@ import { useState, type FormEvent } from "react";
 import { authApi, isApiError } from "@/shared/api";
 import { ROUTES } from "@/shared/config";
 import { isValidEmail, maskEmail } from "@/shared/lib";
+import { cResetForms as styles } from "@/shared/styles";
 import { Alert, Button, MailIcon, TextField, TextLink } from "@/shared/ui";
-import styles from "./ResetForms.module.css";
 
 interface RequestResetFormProps {
   defaultEmail?: string;

@@ -1,0 +1,21 @@
+.body {
+  margin-top: 14px;
+}
+
+.delta {
+  margin: -2px 0 0;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.note {
+  margin: auto 0 0;
+  padding-top: 8px;
+  color: var(--color-text-muted);
+  font: var(--text-body);
+}
+
+.note strong {
+  color: var(--color-text);
+  font-weight: 500;
+}

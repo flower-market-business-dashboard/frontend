@@ -1,8 +1,8 @@
 import { Card, DataTable, type DataTableColumn } from "@/shared/components";
 import { formatDays, formatMoney } from "@/shared/lib";
 import type { OverdueClient } from "@/shared/mocks";
+import { cOverviewPage as styles } from "@/shared/styles";
 import { ArrowRightIcon, TextLink } from "@/shared/ui";
-import styles from "./OverviewPage.module.css";
 
 const columns: DataTableColumn<OverdueClient>[] = [
   {
@@ -24,7 +24,7 @@ export const OverdueClients = ({ clients }: { clients: OverdueClient[] }) => {
       meta={`All ${clients.length}`}
       action={
         <TextLink to="/finance/cash-debts" className={styles.viewAll}>
-          View all <ArrowRightIcon size={11} />
+          View all <ArrowRightIcon size={13} />
         </TextLink>
       }
     >

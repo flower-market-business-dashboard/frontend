@@ -4,8 +4,8 @@ import { sessionModel } from "@/entities/session";
 import { authApi } from "@/shared/api";
 import { ROUTES } from "@/shared/config";
 import { cn } from "@/shared/lib";
+import { cLogoutButton as styles } from "@/shared/styles";
 import { ExitIcon } from "@/shared/ui";
-import styles from "./LogoutButton.module.css";
 
 interface LogoutButtonProps {
   children?: ReactNode;

@@ -11,4 +11,5 @@ export {
   type StackedBarRow,
   type StackSegment,
 } from "./StackedBarChart/StackedBarChart";
+export { MoneyValue } from "./MoneyValue/MoneyValue";
 export { StatList, type StatItem } from "./StatList/StatList";

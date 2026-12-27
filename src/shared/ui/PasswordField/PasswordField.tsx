@@ -1,7 +1,7 @@
 import { forwardRef, useState } from "react";
+import { cPasswordField as styles } from "@/shared/styles";
 import { EyeIcon, EyeOffIcon } from "../icons";
 import { TextField, type TextFieldProps } from "../TextField/TextField";
-import styles from "./PasswordField.module.css";
 
 export const PasswordField = forwardRef<
   HTMLInputElement,
