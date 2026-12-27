@@ -1,0 +1,14 @@
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 11px;
+  align-items: center;
+  padding: 11px 18px;
+  border-radius: var(--radius);
+  background: var(--color-highlight);
+  font: var(--text-body);
+}
+
+.title {
+  font: var(--text-bold);
+}

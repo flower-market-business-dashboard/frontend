@@ -3,12 +3,12 @@
   --bar-stagger: 70ms;
 
   display: grid;
-  grid-template-columns: minmax(120px, auto) 1fr;
-  row-gap: 14px;
+  grid-template-columns: minmax(152px, auto) 1fr;
+  row-gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 11px;
+  font: var(--text-body);
 }
 
 .row {
@@ -27,13 +27,14 @@
   gap: 8px;
   /* reserve space for the total label */
   padding-right: 56px;
-  border-left: 1px solid var(--color-border);
+  min-height: 34px;
+  border-left: 1px solid var(--color-chart-grid);
 }
 
 .bar {
   display: flex;
   gap: 2px;
-  height: 16px;
+  height: 18px;
   min-width: 4px;
   transform-origin: left center;
   animation: grow var(--bar-grow) cubic-bezier(0.22, 1, 0.36, 1)
@@ -44,14 +45,14 @@
   flex-basis: 0;
   min-width: 3px;
   height: 100%;
-  border-radius: 1px;
+  border-radius: 6px;
 }
 
 .total {
   animation: fade 300ms ease-out
     calc(var(--bar-grow) * 0.6 + var(--row-index, 0) * var(--bar-stagger)) backwards;
   margin-right: -56px;
-  font-weight: 600;
+  font: var(--text-caption);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }

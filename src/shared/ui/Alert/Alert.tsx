@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/shared/lib";
+import { cAlert as styles } from "@/shared/styles";
 import { AlertCircleIcon, CheckIcon } from "../icons";
-import styles from "./Alert.module.css";
 
 interface AlertProps {
   variant?: "success" | "error";

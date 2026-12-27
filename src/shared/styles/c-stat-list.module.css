@@ -1,0 +1,17 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+
+.label {
+  color: var(--color-text-muted);
+  font: var(--text-body);
+}
+
+.value {
+  margin: 0;
+  font: var(--text-bold);
+  font-variant-numeric: tabular-nums;
+}

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { EXTERNAL_LINKS } from "@/shared/config";
-import styles from "./AuthLayout.module.css";
+import { cAuthLayout as styles } from "@/shared/styles";
 
 interface AuthLayoutProps {
   children: ReactNode;

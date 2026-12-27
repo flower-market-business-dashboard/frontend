@@ -1,9 +1,9 @@
 import { useLocation, useNavigate, useSearchParams } from "react-router";
 import { GoogleLoginButton, LoginForm } from "@/features/auth/login";
 import { EXTERNAL_LINKS, ROUTES } from "@/shared/config";
+import { cLoginPage as styles } from "@/shared/styles";
 import { Alert, AuthTitle, BrandTitle, Divider, ExternalLink } from "@/shared/ui";
 import { AuthLayout } from "@/widgets/AuthLayout";
-import styles from "./LoginPage.module.css";
 
 /** Navigation state other screens may pass to /login. */
 export interface LoginPageState {

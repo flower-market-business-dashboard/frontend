@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/shared/lib";
-import styles from "./DataTable.module.css";
+import { cDataTable as styles } from "@/shared/styles";
 
 export interface DataTableColumn<T> {
   key: string;

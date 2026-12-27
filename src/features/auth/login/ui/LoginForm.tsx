@@ -2,9 +2,9 @@ import { useState, type FormEvent } from "react";
 import { sessionModel } from "@/entities/session";
 import { authApi, isApiError } from "@/shared/api";
 import { isValidEmail } from "@/shared/lib";
+import { cAuthForm as styles } from "@/shared/styles";
 import { Button, LinkButton, MailIcon, PasswordField, TextField } from "@/shared/ui";
 import { validateLogin, type LoginErrors } from "../model/validate";
-import styles from "./AuthForm.module.css";
 
 interface LoginFormProps {
   defaultEmail?: string;

@@ -1,7 +1,7 @@
 import { Link } from "react-router";
+import { cEmployeeOption as styles } from "@/shared/styles";
 import { SmileIcon } from "@/shared/ui";
 import type { Employee } from "../model/types";
-import styles from "./EmployeeOption.module.css";
 
 interface EmployeeOptionProps {
   employee: Employee;

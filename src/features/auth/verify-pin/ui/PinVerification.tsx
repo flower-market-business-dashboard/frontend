@@ -1,9 +1,9 @@
 import { useCallback, useRef, useState } from "react";
 import { employeesApi, isApiError } from "@/shared/api";
 import { EXTERNAL_LINKS } from "@/shared/config";
+import { cPinVerification as styles } from "@/shared/styles";
 import { ExternalLink, PinDots, PinKeypad, Spinner } from "@/shared/ui";
 import { attemptsLeftText, PIN_LENGTH } from "../model/constants";
-import styles from "./PinVerification.module.css";
 
 interface PinVerificationProps {
   employeeId: string;

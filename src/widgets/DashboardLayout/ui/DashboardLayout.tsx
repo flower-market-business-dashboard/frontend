@@ -1,6 +1,6 @@
 import { Outlet } from "react-router";
+import { cDashboardLayout as styles } from "@/shared/styles";
 import { Sidebar } from "./Sidebar";
-import styles from "./DashboardLayout.module.css";
 
 /** Signed-in app shell: sidebar navigation + routed page. */
 export const DashboardLayout = () => (

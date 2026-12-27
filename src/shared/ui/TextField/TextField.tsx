@@ -1,7 +1,7 @@
 import { forwardRef, useId, type InputHTMLAttributes, type ReactNode } from "react";
 import { cn } from "@/shared/lib";
+import { cTextField as styles } from "@/shared/styles";
 import { AlertCircleIcon, CheckCircleIcon } from "../icons";
-import styles from "./TextField.module.css";
 
 export interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "size"> {
   label: string;

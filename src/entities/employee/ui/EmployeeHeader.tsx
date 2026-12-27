@@ -1,6 +1,6 @@
+import { cEmployeeHeader as styles } from "@/shared/styles";
 import { SmileIcon } from "@/shared/ui";
 import type { Employee } from "../model/types";
-import styles from "./EmployeeHeader.module.css";
 
 /** Avatar + role + name + email (top of the PIN screen). */
 export const EmployeeHeader = ({ employee }: { employee: Employee }) => (

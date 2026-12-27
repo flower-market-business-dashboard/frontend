@@ -1,4 +1,4 @@
-import styles from "./Spinner.module.css";
+import { cSpinner as styles } from "@/shared/styles";
 
 export const Spinner = ({ size = 16, label = "Loading" }: { size?: number; label?: string }) => (
   <svg

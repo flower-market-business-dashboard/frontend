@@ -1,7 +1,7 @@
 import { LogoutButton } from "@/features/auth/logout";
 import { ROUTES } from "@/shared/config";
+import { cMainPage as styles } from "@/shared/styles";
 import { TextLink } from "@/shared/ui";
-import styles from "./MainPage.module.css";
 
 /** Placeholder for the dashboard ("Main SCREEN" in the design). */
 export const MainPage = () => (

@@ -1,13 +1,13 @@
 import { useState, type FormEvent } from "react";
 import { authApi, isApiError } from "@/shared/api";
 import { ROUTES } from "@/shared/config";
+import { cResetForms as styles } from "@/shared/styles";
 import { Alert, Button, PasswordField, TextLink } from "@/shared/ui";
 import {
   getNewPasswordState,
   PASSWORD_MISMATCH_ERROR,
   PASSWORD_RULES_HINT,
 } from "../model/validate";
-import styles from "./ResetForms.module.css";
 
 interface SetNewPasswordFormProps {
   token: string;

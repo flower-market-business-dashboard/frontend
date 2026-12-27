@@ -1,6 +1,13 @@
 export { cn } from "./cn";
 export { createStore, useStore, type Store } from "./create-store";
-export { formatCompactMoney, formatDays, formatMoney, formatNumber, formatPercent } from "./format";
+export {
+  formatCompactMoney,
+  formatDays,
+  formatMoney,
+  formatNumber,
+  formatPercent,
+  splitThousands,
+} from "./format";
 export { maskEmail } from "./mask-email";
 export { useAsync } from "./use-async";
 export { useElementWidth } from "./use-element-width";

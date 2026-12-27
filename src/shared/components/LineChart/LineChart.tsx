@@ -1,6 +1,7 @@
-import { useState, type MouseEvent } from "react";
+import { useId, useState, type PointerEvent } from "react";
 import { useElementWidth } from "@/shared/lib";
-import styles from "./LineChart.module.css";
+import { cLineChart as styles } from "@/shared/styles";
+import { bandPath, linePath } from "./smooth-path";
 
 export interface LineSeries {
   id: string;
@@ -12,57 +13,56 @@ export interface LineSeries {
 interface LineChartProps {
   /** X-axis categories, one per value. */
   labels: string[];
-  /** The first series is the primary one (drawn on top, annotated). */
-  series: LineSeries[];
+  series: LineSeries;
+  /** Compared period; the gap to `series` is hatched. */
+  compare?: LineSeries;
   height?: number;
   /** Gap between Y ticks; the max is rounded up to it. */
   yStep: number;
   formatTick?: (value: number) => string;
   formatValue?: (value: number) => string;
-  /** Indices of primary-series points that get a value label. */
-  annotate?: number[];
-  /** Vertical reference line, e.g. a holiday. */
-  marker?: { index: number; label: string };
   ariaLabel?: string;
 }
 
-const PAD = { top: 24, right: 64, bottom: 30, left: 44 };
+const PAD = { top: 10, right: 2, bottom: 38, left: 36 };
 
-/** Keep in sync with --line-draw in LineChart.module.css. */
-const DRAW_MS = 900;
+const anchorOf = (i: number, count: number) => {
+  if (count > 1 && i === 0) return "start";
+  if (count > 1 && i === count - 1) return "end";
+  return "middle";
+};
 
 export const LineChart = ({
   labels,
   series,
-  height = 220,
+  compare,
+  height = 226,
   yStep,
   formatTick = String,
   formatValue = String,
-  annotate = [],
-  marker,
   ariaLabel,
 }: LineChartProps) => {
   const [ref, width] = useElementWidth<HTMLDivElement>();
-  const [hovered, setHovered] = useState<number | null>(null);
+  const [active, setActive] = useState<number | null>(null);
+  const hatchId = useId();
 
-  const maxValue = Math.max(...series.flatMap((s) => s.values), 0);
+  const lines = compare ? [compare, series] : [series]; // primary is drawn on top
+  const maxValue = Math.max(...lines.flatMap((s) => s.values), 0);
   const yMax = Math.max(yStep, Math.ceil(maxValue / yStep) * yStep);
-  const ticks = Array.from({ length: yMax / yStep + 1 }, (_, i) => i * yStep);
+  const ticks = Array.from({ length: Math.round(yMax / yStep) + 1 }, (_, i) => i * yStep);
 
   const plotWidth = Math.max(0, width - PAD.left - PAD.right);
   const plotHeight = height - PAD.top - PAD.bottom;
-  const band = plotWidth / Math.max(labels.length, 1);
-  const x = (i: number) => PAD.left + band * (i + 0.5);
+  const lastIndex = labels.length - 1;
+  const x = (i: number) => PAD.left + (lastIndex > 0 ? (plotWidth * i) / lastIndex : plotWidth / 2);
   const y = (v: number) => PAD.top + plotHeight * (1 - v / yMax);
+  const pointsOf = (s: LineSeries) => s.values.map((v, i) => ({ x: x(i), y: y(v) }));
 
-  const handleMove = (e: MouseEvent<SVGSVGElement>) => {
-    const left = e.currentTarget.getBoundingClientRect().left;
-    const index = Math.floor((e.clientX - left - PAD.left) / band);
-    setHovered(index >= 0 && index < labels.length ? index : null);
+  const handleMove = (e: PointerEvent<SVGSVGElement>) => {
+    const offset = e.clientX - e.currentTarget.getBoundingClientRect().left - PAD.left;
+    const index = lastIndex > 0 ? Math.round((offset / plotWidth) * lastIndex) : 0;
+    setActive(Math.min(lastIndex, Math.max(0, index)));
   };
-
-  const primary = series[0];
-  const drawOrder = [...series].reverse();
 
   return (
     <div ref={ref} className={styles.root} style={{ height }}>
@@ -72,119 +72,107 @@ export const LineChart = ({
           height={height}
           role="img"
           aria-label={ariaLabel}
-          onMouseMove={handleMove}
-          onMouseLeave={() => setHovered(null)}
+          onPointerMove={handleMove}
+          onPointerDown={handleMove}
+          onPointerLeave={() => setActive(null)}
         >
+          <defs>
+            <pattern
+              id={hatchId}
+              width="6"
+              height="6"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(45)"
+            >
+              <line className={styles.hatch} x1="0" x2="0" y1="0" y2="6" />
+            </pattern>
+          </defs>
+
           {ticks.map((tick) => (
             <g key={tick}>
               <line
-                className={styles.grid}
+                className={tick === 0 ? styles.axis : styles.grid}
                 x1={PAD.left}
                 x2={PAD.left + plotWidth}
                 y1={y(tick)}
                 y2={y(tick)}
               />
-              <text className={styles.tick} x={PAD.left - 10} y={y(tick)} textAnchor="end">
+              <text className={styles.tick} x={PAD.left - 9} y={y(tick)} textAnchor="end">
                 {formatTick(tick)}
               </text>
             </g>
           ))}
 
           {labels.map((label, i) => (
-            <text key={label} className={styles.tick} x={x(i)} y={height - 8} textAnchor="middle">
+            <text
+              key={label}
+              className={styles.tick}
+              x={x(i)}
+              y={height - 17}
+              textAnchor={anchorOf(i, labels.length)}
+            >
               {label}
             </text>
           ))}
 
-          {marker && (
-            <g>
-              <line
-                className={styles.marker}
-                x1={x(marker.index) + band * 0.15}
-                x2={x(marker.index) + band * 0.15}
-                y1={PAD.top - 6}
-                y2={PAD.top + plotHeight}
-              />
-              <text
-                className={styles.tick}
-                x={x(marker.index) + band * 0.15}
-                y={PAD.top - 12}
-                textAnchor="middle"
-              >
-                {marker.label}
-              </text>
-            </g>
+          {compare && (
+            <path
+              className={styles.band}
+              d={bandPath(pointsOf(series), pointsOf(compare))}
+              fill={`url(#${hatchId})`}
+              fillRule="evenodd"
+            />
           )}
 
-          {hovered !== null && (
+          {active !== null && (
             <line
-              className={styles.hoverLine}
-              x1={x(hovered)}
-              x2={x(hovered)}
+              className={styles.activeLine}
+              x1={x(active)}
+              x2={x(active)}
               y1={PAD.top}
               y2={PAD.top + plotHeight}
             />
           )}
 
-          {drawOrder.map((s) => (
-            <g key={s.id}>
-              <polyline
-                className={styles.line}
-                pathLength={1}
-                stroke={s.color}
-                points={s.values.map((v, i) => `${x(i)},${y(v)}`).join(" ")}
-              />
-              {s.values.map((v, i) => (
-                <circle
-                  key={i}
-                  className={styles.point}
-                  cx={x(i)}
-                  cy={y(v)}
-                  r={hovered === i ? 5 : 4}
-                  fill={s.color}
-                  style={{
-                    animationDelay: `${(DRAW_MS * i) / Math.max(s.values.length - 1, 1)}ms`,
-                  }}
-                />
-              ))}
-            </g>
+          {lines.map((s) => (
+            <path
+              key={s.id}
+              className={styles.line}
+              pathLength={1}
+              stroke={s.color}
+              d={linePath(pointsOf(s))}
+            />
           ))}
 
-          {primary &&
-            annotate.map((i) => {
-              const isLast = i === primary.values.length - 1;
-              return (
-                <text
-                  key={i}
-                  className={styles.annotation}
-                  x={x(i) + (isLast ? 10 : -10)}
-                  y={y(primary.values[i]) + 4}
-                  textAnchor={isLast ? "start" : "end"}
-                >
-                  {formatValue(primary.values[i])}
-                </text>
-              );
-            })}
+          {active !== null &&
+            lines.map((s) => (
+              <circle key={s.id} cx={x(active)} cy={y(s.values[active])} r={3.5} fill={s.color} />
+            ))}
         </svg>
       )}
 
-      {hovered !== null && (
+      {active !== null && (
         <div
           className={styles.tooltip}
           style={{
-            left: x(hovered),
+            left: x(active),
             top: PAD.top,
-            transform: `translateX(${hovered >= labels.length / 2 ? "calc(-100% - 12px)" : "12px"})`,
+            transform: `translateX(${active > 0 ? "calc(-100% - 13px)" : "13px"})`,
           }}
         >
-          <p className={styles.tooltipTitle}>{labels[hovered]}</p>
-          {series.map((s) => (
+          {[series, ...(compare ? [compare] : [])].map((s) => (
             <p key={s.id} className={styles.tooltipRow}>
-              <span className={styles.tooltipDot} style={{ background: s.color }} />
-              {s.label}
-              <strong>{formatValue(s.values[hovered])}</strong>
+              <span className={styles.tooltipMark} style={{ background: s.color }} />
+              {formatValue(s.values[active])}
             </p>
           ))}
+          {compare && (
+            <p className={styles.tooltipRow}>
+              <span className={styles.tooltipHatch} />
+              {formatValue(series.values[active] - compare.values[active])}
+            </p>
+          )}
+          <p className={styles.tooltipLabel}>{labels[active]}</p>
         </div>
       )}
     </div>

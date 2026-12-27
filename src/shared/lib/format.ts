@@ -8,6 +8,13 @@ export const formatNumber = (value: number) =>
 export const formatMoney = (value: number, currency = "₴") =>
   `${formatNumber(value)}${NBSP}${currency}`;
 
+/** Big KPI numbers are set in two sizes: 1018000 -> { main: "1 018", rest: ",000" } */
+export const splitThousands = (value: number) => {
+  const groups = Math.round(value).toLocaleString("en-US").split(",");
+  const rest = groups.length > 1 ? `,${groups.pop()}` : "";
+  return { main: groups.join(NBSP), rest };
+};
+
 /** 118000 -> "118K ₴" */
 export const formatCompactMoney = (value: number, currency = "₴") => {
   const abs = Math.abs(value);
